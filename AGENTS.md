@@ -35,3 +35,26 @@
 - Do not invent portfolio credentials, publications, biographical claims or completed stories.
 - Sample story content is demonstration material unless the site owner says otherwise.
 - Keep story cards linking to the story directory, and chapter navigation linking to the correct previous/next chapter.
+
+
+## Superpowers-inspired delivery workflow
+Adapt the useful parts of the Superpowers methodology to this small static site; do not imitate its full multi-agent/plugin infrastructure.
+
+### Before implementation
+- For substantial or ambiguous changes, first clarify the outcome, constraints, and what must remain unchanged. Write a short design note before editing; for tiny, clearly specified fixes, skip ceremony and proceed.
+- Turn an approved substantial change into a concise implementation plan with exact files, ordered steps, and observable verification checks.
+- Prefer the smallest change that solves the stated problem (YAGNI). Avoid adding frameworks, dependencies, abstractions, or new files without a concrete need.
+
+### During implementation
+- For behaviour that can be tested, define the expected behaviour first and use a red/green/refactor loop where practical. Add tests only when they can run reliably in this repository; do not create a test framework just to satisfy a process ritual.
+- For visual or content-only changes, use explicit structural checks and inspect the relevant markup and styles instead of pretending they have unit tests.
+- When debugging, reproduce the symptom, trace it to the underlying cause, and fix that cause rather than layering speculative overrides. Re-check related states and responsive breakpoints.
+- Keep changes bite-sized and review each change against the user's request and the agreed design.
+
+### Before declaring completion
+- Review the complete diff for scope, correctness, accessibility, responsive behaviour, and unintended side effects.
+- Verify with real commands or checks and report the evidence. If browser rendering, interaction, or assistive-technology testing was not performed, say so plainly.
+- Check the GitHub Pages workflow for the exact pushed commit and distinguish a successful commit from a completed deployment.
+- Do not claim tests, reviews, or deployment checks that were not actually performed.
+
+Reference: [Superpowers](https://github.com/obra/superpowers), by Jesse Vincent and contributors. This project adopts selected workflow principles; it does not install or vendor the Superpowers plugin or its skills.
