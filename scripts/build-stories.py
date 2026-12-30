@@ -2,7 +2,7 @@ from pathlib import Path
 import json, re
 
 root = Path("stories")
-out = Path("data")
+out = Path("public/data")
 out.mkdir(exist_ok=True)
 items = []
 for path in sorted(root.glob("*")):
