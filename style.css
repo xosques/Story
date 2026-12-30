@@ -12,3 +12,22 @@
 .topbar{gap:12px}.topbar nav{margin-left:auto}
 .story-page{max-width:780px;margin:0 auto}.story-cover{width:100%;height:330px;object-fit:cover;border-radius:14px}.story-meta{color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase}.story-body{font:17px/1.9 "DM Sans",sans-serif;max-width:690px;margin:30px auto}.story-body p{margin:0 0 20px}.contact-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}.contact-links a{color:inherit}
 @media(max-width:560px){.theme-toggle{margin-left:auto;margin-right:0}.topbar nav{margin-left:0}.story-cover{height:210px}}
+
+.chapter-list{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.chapter-list-heading{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.chapter-list-heading h2{font:600 24px "Playfair Display",serif;margin:2px 0 0}
+.chapter-count{font-size:11px;color:var(--muted);background:var(--paper);padding:6px 10px;border-radius:20px}
+.chapter-row{display:flex;align-items:center;gap:16px;padding:17px 20px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);transition:background .2s}
+.chapter-row:last-child{border-bottom:0}.chapter-row:hover{background:var(--paper)}
+.chapter-number{font:600 19px "Playfair Display",serif;color:#c4a91e;width:32px;flex-shrink:0}
+.chapter-info{display:grid;gap:4px;flex:1}.chapter-info strong{font-size:14px}.chapter-info small{font-size:12px;color:var(--muted)}
+.chapter-arrow{font-size:19px;color:var(--muted)}
+.chapter-reading-heading{padding:24px 0 4px;border-bottom:1px solid var(--line)}
+.chapter-reading-heading h1{font:700 clamp(29px,4vw,42px)/1.18 "Playfair Display",serif;margin:8px 0 22px}
+.chapter-navigation{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:38px 0}
+.chapter-nav-link{display:grid;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;padding:15px}
+.chapter-nav-link small{font-size:9px;letter-spacing:1px;color:var(--muted)}.chapter-nav-link strong{font-size:13px}
+.chapter-nav-link.next{text-align:right}
+:root[data-theme="dark"] .chapter-list,:root[data-theme="dark"] .chapter-nav-link{background:var(--card);border-color:var(--line)}
+:root[data-theme="dark"] .chapter-row:hover{background:#252b2e}
+@media(max-width:560px){.chapter-row{padding:14px 12px;gap:10px}.chapter-info strong{font-size:12px}.chapter-info small{font-size:11px}.chapter-navigation{gap:8px}.chapter-nav-link{padding:12px}}
