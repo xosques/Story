@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{color-scheme:light;--paper:#f2f0e9;--surface:#faf9f5;--ink:#202321;--muted:#74766f;--line:#d9d8cf;--accent:#a84e38;--accent-soft:#eadbd3;--shadow:0 18px 50px rgba(32,35,33,.055);--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",monospace}
 :root[data-theme="dark"]{color-scheme:dark;--paper:#171a19;--surface:#202523;--ink:#eeeae1;--muted:#aaa99f;--line:#373d39;--accent:#d17a60;--accent-soft:#392b27;--shadow:0 18px 50px rgba(0,0,0,.2)}
 *{box-sizing:border-box}
@@ -140,7 +140,6 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 
 
 /* Impeccable refinement — editorial reading room */
-@import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Manrope:wght@400;500;600;700&display=swap');
 :root{
   --paper:#f5f1e8;
   --surface:#fbf9f4;
