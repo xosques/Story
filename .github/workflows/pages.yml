@@ -21,7 +21,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Build story catalogue\n        run: python scripts/build-stories.py\n      - name: Upload site
+      - name: Build story catalogue
+        run: python scripts/build-stories.py
+      - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
