@@ -24,6 +24,13 @@
 6. Check the GitHub Pages Actions run for the latest commit. A successful commit is not proof of a successful deployment.
 7. Be explicit about what was and was not tested. Never claim browser, screen-reader, visual or performance verification without actual evidence.
 
+## Modern web platform and performance
+- Prefer native HTML, CSS and browser APIs over dependencies when they provide the required behaviour.
+- Load the site's Literata and Manrope font stylesheet with `preconnect` hints in document heads; avoid CSS `@import` for critical fonts.
+- Keep the primary above-the-fold image discoverable in HTML and give it `fetchpriority="high"`; lazy-load below-the-fold images and use `decoding="async"` where appropriate.
+- Use `text-wrap: balance` only for short headings and `text-wrap: pretty` for paragraphs; do not apply either globally.
+- Treat newer platform features as progressive enhancements and preserve readable fallbacks. Do not add unsupported browser APIs or polyfills without a concrete need.
+
 ## Content boundaries
 - Do not invent portfolio credentials, publications, biographical claims or completed stories.
 - Sample story content is demonstration material unless the site owner says otherwise.
