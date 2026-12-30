@@ -58,3 +58,13 @@ Adapt the useful parts of the Superpowers methodology to this small static site;
 - Do not claim tests, reviews, or deployment checks that were not actually performed.
 
 Reference: [Superpowers](https://github.com/obra/superpowers), by Jesse Vincent and contributors. This project adopts selected workflow principles; it does not install or vendor the Superpowers plugin or its skills.
+
+
+## Product and design context
+- Read [PRODUCT.md](PRODUCT.md) before changing product structure, content hierarchy, or user journeys.
+- Read [DESIGN.md](DESIGN.md) before changing visual styling or interaction patterns.
+- Keep these documents current when an approved change alters the product's purpose, constraints, or design system.
+- Use Impeccable's critique/audit mindset: review hierarchy, clarity, accessibility, performance, theming, and responsive behaviour; rank meaningful issues by impact and fix the highest-value ones first.
+- Do not install Impeccable's CLI, hooks, or dependencies into this static repository unless explicitly requested. This project documents its product/design context and applies relevant review principles without adopting its runtime tooling.
+
+Reference: [Impeccable](https://github.com/pbakaus/impeccable), by the Impeccable contributors.
