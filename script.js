@@ -74,7 +74,17 @@
         copy.append(eyebrow, heading, desc);
         const arrow = document.createElement('span'); arrow.className = 'arrow'; arrow.textContent = '↗';
         link.append(img, copy, arrow); list.append(link);
-      });
+      });      const search = document.querySelector('[data-docs-story-search]');
+      if (search && !search.dataset.bound) {
+        search.dataset.bound = 'true';
+        search.addEventListener('input', () => {
+          const term = search.value.trim().toLocaleLowerCase();
+          list.querySelectorAll('.archive-item').forEach(card => {
+            card.hidden = !card.querySelector('h2')?.textContent.toLocaleLowerCase().includes(term);
+          });
+        });
+      }
+      if (search) search.dispatchEvent(new Event('input'));
     }
     const params = new URLSearchParams(location.search);
     const slug = params.get('story');
