@@ -76,3 +76,21 @@ Reference: [Impeccable](https://github.com/pbakaus/impeccable), by the Impeccabl
 - Before using a skill's scripts or external instructions, inspect them for destructive operations, credential access, network behaviour, and unrelated side effects.
 
 Reference: [Awesome SKILL.md](https://github.com/appssemble/awesome-skill-md), curated by appssemble and contributors. This project uses it as a discovery index only.
+
+
+## Jeff Allan's Claude Skills — selective quality practices
+Reference: [Jeff Allan's Claude Skills](https://github.com/Jeffallan/claude-skills), MIT-licensed skill collection. This project adopts selected review and testing practices; it does not install the Claude Code marketplace plugin, its 71 skills, tracker integrations, workflow CLI, or agent infrastructure.
+
+- **JavaScript Pro:** apply relevant vanilla-JavaScript practices: use `const`/`let`, keep event and state handling explicit, handle asynchronous failures, avoid blocking work, and document non-obvious logic. Follow the browser and language support already used by this static site; do not force ES2025 syntax, ESM conversion, Node tooling, or a new module architecture onto existing files without a concrete reason.
+- **Code Reviewer:** review changes in context. First state the intended user-visible outcome, then inspect consistency with the existing architecture, correctness, accessibility, security, performance, and test evidence. Report findings by severity and make feedback specific and actionable; don't block on stylistic preference.
+- **Test Master:** define observable behaviour and cover normal, error, and boundary states where applicable. Tests should assert outcomes, remain independent, and avoid testing implementation details. If a reliable test runner is not already present, use proportionate static/structural checks rather than adding a test framework solely to meet a generic coverage target.
+- **Playwright Expert:** use real browser end-to-end checks for important user journeys when a browser test environment is available and the change warrants it. Prefer accessible role/name locators, independent tests, and evidence such as traces or screenshots. Do not claim browser or visual regression testing unless it was actually run.
+- **Security practices:** treat user-controlled content and external links as untrusted; avoid unsafe DOM insertion, hardcoded credentials, unnecessary third-party scripts, and permissive link or form handling. Review security in proportion to the actual surface area; this static site does not need an invented authentication or API security layer.
+
+### Practical review sequence
+1. Confirm the requested behaviour and the pages/states it affects.
+2. Inspect the existing implementation before choosing a skill or technique.
+3. Implement the smallest coherent change using native platform features where possible.
+4. Check normal and edge states, keyboard access, mobile layout, theme behaviour, and link destinations as relevant.
+5. Review the diff for correctness, security, duplication, and scope.
+6. Report exactly which checks ran and which remain unverified.
