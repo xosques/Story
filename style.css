@@ -324,3 +324,50 @@ footer{margin-top:35px;padding:27px 0}
   .chapter-navigation{grid-template-columns:1fr 1fr}
   .footer-inner{gap:13px}
 }
+
+
+/* Emil design-engineering pass: motion has a job, and every state is interruptible. */
+:root{
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --duration-press:140ms;
+  --duration-ui:190ms;
+}
+html{scroll-behavior:smooth}
+.topbar nav a{transition:color var(--duration-ui) ease}
+.topbar nav a:after{transition:right var(--duration-ui) var(--ease-out)}
+.theme-toggle,.menu{
+  transition:background-color var(--duration-ui) ease,border-color var(--duration-ui) ease,transform var(--duration-press) var(--ease-out);
+}
+.button,.chapter-row,.chapter-nav-link,.archive-item,.story-card,.work-card{
+  transition:transform var(--duration-ui) var(--ease-out),background-color var(--duration-ui) ease,border-color var(--duration-ui) ease,color var(--duration-ui) ease;
+}
+.button:active,.theme-toggle:active,.menu:active{transform:scale(.97)}
+.chapter-row:active,.chapter-nav-link:active{transform:scale(.995)}
+.hero>img{transition:transform 900ms var(--ease-out)}
+/* Hover is a pointer affordance, never a fake touch interaction. */
+@media(hover:hover) and (pointer:fine){
+  .hero:hover>img{transform:scale(1.025)}
+  .button:hover{transform:translateY(-1px)}
+  .work-card:hover{transform:translateY(-2px)}
+  .story-card:hover{transform:translateX(3px)}
+  .archive-item:hover{transform:translateX(3px)}
+}
+/* Enter only the editorial frame; reading content itself stays still. */
+@keyframes editorial-enter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-copy,.portfolio-panel,.page-heading,.archive-item,.series-card,.portfolio-large article,.about-intro,.about-cards article{
+  animation:editorial-enter 520ms var(--ease-out) both;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-copy,.portfolio-panel,.page-heading,.archive-item,.series-card,.portfolio-large article,.about-intro,.about-cards article{
+    animation:fade-in 180ms ease-out both;
+  }
+  @keyframes fade-in{from{opacity:0}to{opacity:1}}
+  .hero>img{transition:none}
+  .button:active,.theme-toggle:active,.menu:active,.chapter-row:active,.chapter-nav-link:active{transform:none}
+}
