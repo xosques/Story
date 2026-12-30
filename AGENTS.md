@@ -94,3 +94,11 @@ Reference: [Jeff Allan's Claude Skills](https://github.com/Jeffallan/claude-skil
 4. Check normal and edge states, keyboard access, mobile layout, theme behaviour, and link destinations as relevant.
 5. Review the diff for correctness, security, duplication, and scope.
 6. Report exactly which checks ran and which remain unverified.
+
+
+## Unified interface and seamless navigation
+- Keep the site as static HTML/CSS/vanilla JS with real, refreshable URLs. The shared script may progressively enhance same-origin .html links with fetch/history navigation; normal browser navigation must remain the fallback.
+- When changing navigation, preserve direct page loads, refresh, Back/Forward, modifier-click/new tabs, link semantics, current-page state, document title/description and keyboard focus.
+- Keep the visual system in DESIGN.md: shared grid and alignment, readable type sizes, existing paper/ink/rust colours, consistent radii, restrained gradients/shadows, visible outlines, reduced motion and no horizontal overflow.
+- Consolidate old overrides into the canonical stylesheet. Do not append another cascade patch when the root rules can be corrected.
+- Verify the page set, navigation links and responsive layout structurally. Browser rendering and actual no-overflow behaviour remain unverified unless tested in a real browser.
