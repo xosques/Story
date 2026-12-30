@@ -27,6 +27,7 @@
         const nextDescription=nextDoc.querySelector('meta[name="description"]');let description=document.querySelector('meta[name="description"]');
         if(nextDescription){if(!description){description=document.createElement('meta');description.name='description';document.head.append(description)}description.content=nextDescription.content}
         if(push)history.pushState({epistehubris:true},'',url.href);syncNavigation();importedMain.classList.add('is-ready');
+        renderSyncedStories();
         const focusTarget=importedMain.querySelector('.page-heading h1,.chapter-reading-heading h1')||importedMain;
         if(focusTarget===importedMain)importedMain.setAttribute('tabindex','-1');else focusTarget.setAttribute('tabindex','-1');
         focusTarget.focus({preventScroll:true});if(!restore)window.scrollTo({top:0,behavior:'auto'});
@@ -122,8 +123,4 @@
     }
   };
   renderSyncedStories();
-  const originalRenderPage = renderPage;
-  // Re-render data-driven story pages after the shared seamless navigation swaps their markup.
-  const observer = new MutationObserver(() => { renderSyncedStories(); });
-  observer.observe(document.body, { childList: true, subtree: true });
 })();
