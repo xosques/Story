@@ -4,44 +4,39 @@
 A contemporary literary journal: part printed review, part annotated manuscript, part quiet reading room. The interface should feel authored and tactile without becoming ornamental.
 
 ## Visual principles
-- Typography carries the identity. Use Literata for literary display and reading text; Manrope for interface, navigation, labels, and supporting copy.
+- Typography carries the identity: Literata for display and reading, Manrope for interface and supporting copy.
 - Warm paper and ink form the light theme; charcoal and softened ivory form the dark theme.
-- Rust is the single principal accent. Use it for meaningful emphasis, links, and interaction states, not decoration everywhere.
-- Prefer asymmetry, editorial grids, generous whitespace, and clear alignment over generic centered card stacks.
-- Rounded corners are soft and deliberate, not pill-shaped everywhere. Keep the overall silhouette calm.
-- Photography should feel atmospheric and restrained; use modest saturation and avoid decorative imagery that competes with story titles.
-- Motion is subtle feedback or orientation. Respect reduced-motion preferences.
+- Rust is the single principal accent. Use it for meaningful emphasis, links, focus states, gradients and tinted shadows.
+- Use a consistent twelve-column editorial grid, shared content edges, predictable spacing and clear alignment.
+- Keep text comfortably readable: body copy generally 14–16px, reading text 17–18px, and small labels at least 11–12px.
+- Use soft, deliberate corner radii (10, 16, 24 and 30px); don't make every element a pill.
+- Gradients and coloured shadows should be subtle, built from the existing paper, ink and rust palette.
+- Motion is subtle feedback or orientation. Avoid layout shifts, large entrance movement and motion that competes with reading.
+- Use hanging punctuation and a restrained accent rule for quotations.
 
 ## Current design tokens
-- Light paper: #f5f1e8
-- Light surface: #fbf9f4
-- Light ink: #24231f
-- Light muted text: #68675f
-- Light divider: #d8d1c5
-- Light accent: #a44831
-- Dark paper: #171918
-- Dark surface: #202321
-- Dark ink: #f0ece3
-- Dark muted text: #b9b5aa
-- Dark divider: #3b403b
-- Dark accent: #dc896c
-- Font families: Literata, Manrope
-- Corner radii: 10px, 16px, 24px, 30px
+- Light paper: #f5f1e8; surface: #fbf9f4; ink: #24231f; muted: #68675f; divider: #d8d1c5; accent: #a44831.
+- Dark paper: #171918; surface: #202321; ink: #f0ece3; muted: #b9b5aa; divider: #3b403b; accent: #dc896c.
+- Fonts: Literata and Manrope.
+- Corner radii: 10px, 16px, 24px, 30px.
 
-## Components and behaviour
-- Sticky, compact navigation with clear active-page state, accessible mobile menu, and theme control.
-- Homepage: asymmetric 12-column composition with a dominant story image/feature and a quieter portfolio rail.
+## Navigation behaviour
+- Keep distinct URLs for Home, Stories, Series, Portfolio, About, story directories and chapters.
+- Intercept eligible same-origin HTML links for fetch-based navigation and replace the main content/footer without a full document reload.
+- Keep direct URL loads, refresh, browser Back/Forward, modifier-click, new-tab links and fallback full navigation working.
+- Update document title, description, active navigation state and focus after each transition.
+- Respect reduced-motion preferences; never make content depend on transitions.
+
+## Component behaviour
+- Homepage: asymmetric 12-column composition with a dominant story feature and quieter portfolio rail.
 - Archive: image-led horizontal entries with title and concise description.
-- Story directory: cover, premise, and clear chapter list.
+- Story directory: cover, premise and clear chapter list.
 - Reader: narrow measure, generous line-height, quiet metadata, previous/next navigation.
-- Buttons and links have visible keyboard focus and restrained hover/press feedback.
+- Buttons and links have consistent sizing, visible keyboard focus and restrained hover/press feedback.
 
 ## Do not
-- Reintroduce generic gradient backgrounds, excessive cards-within-cards, icon tiles above every heading, or a pile of competing accent colors.
-- Apply rounded corners to every tiny element indiscriminately.
-- shrink reading text to fit a layout.
-- rely on animation to reveal essential content.
-- add visual flourishes without a clear hierarchy or purpose.
-
-## Implementation note
-The current implementation is a static multi-page site. Keep shared styles in style.css and behaviour in script.js. Prefer editing the existing system over introducing new abstractions or dependencies. Treat this document as the design contract, not a demand to preserve every historical CSS declaration.
+- Reintroduce generic gradient backgrounds, excessive nested cards, or competing accent colours.
+- Shrink text to make a layout fit.
+- Allow horizontal overflow at any viewport.
+- Rely on animation to reveal essential content.
+- Add visual flourishes without a clear hierarchy or purpose.
