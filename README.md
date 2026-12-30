@@ -1,0 +1,1 @@
+# Short Sittings\n\nA responsive storytelling and creative portfolio website for Xosques. Built as a lightweight static site for GitHub Pages.\n\n## Pages / sections\n- Home\n- Stories archive with category filters\n- Series\n- Creative portfolio\n- About\n\nThe site uses remote Unsplash images for visual placeholders; replace them with original artwork when ready.\n
