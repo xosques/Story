@@ -1,0 +1,30 @@
+# EPISTEHUBRIS — Agent Engineering Guide
+
+## Project shape
+- This is a static HTML, CSS and vanilla JavaScript site deployed to GitHub Pages at `/Story/`.
+- Keep the existing multi-page architecture: `index.html`, `stories.html`, `series.html`, `portfolio.html`, `about.html`, story directories and chapter pages.
+- Shared presentation belongs in `style.css`; shared theme and navigation behaviour belongs in `script.js`.
+- Do not introduce a framework, bundler, dependency or build step for a change that plain HTML/CSS/JS can handle.
+- Preserve the EPISTEHUBRIS name and the author spelling Xosques.
+
+## Design and accessibility contract
+- Maintain the warm editorial visual system, Literata/Manrope typography, restrained rust accent, and both light and dark themes.
+- Prefer semantic HTML, descriptive link text, meaningful image alt text, visible keyboard focus, and correct ARIA state only where native HTML is insufficient.
+- Every page must retain a skip link and a single main landmark with `id="main-content"`.
+- Navigation must expose the current page, have an accurate expanded state on mobile, and remain keyboard operable.
+- Respect `prefers-reduced-motion`; never make essential content depend on animation.
+- Keep layouts usable at narrow mobile widths as well as desktop. Avoid horizontal overflow and decorative controls without a real action.
+
+## Engineering workflow
+1. Inspect the relevant page, shared CSS/JS, and deployment workflow before editing.
+2. Make one small, coherent change at a time. Preserve existing content and story/chapter destinations unless explicitly asked to change them.
+3. Verify links, IDs, metadata, semantic structure, responsive rules and JavaScript state. Run only checks supported by this static project; do not add a toolchain solely to claim tests passed.
+4. Review the diff for regressions, unnecessary complexity, duplicate rules and unused code.
+5. Commit with a specific message describing the change.
+6. Check the GitHub Pages Actions run for the latest commit. A successful commit is not proof of a successful deployment.
+7. Be explicit about what was and was not tested. Never claim browser, screen-reader, visual or performance verification without actual evidence.
+
+## Content boundaries
+- Do not invent portfolio credentials, publications, biographical claims or completed stories.
+- Sample story content is demonstration material unless the site owner says otherwise.
+- Keep story cards linking to the story directory, and chapter navigation linking to the correct previous/next chapter.
