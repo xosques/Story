@@ -375,3 +375,21 @@ html{scroll-behavior:smooth}
 /* Modern Web Guidance: deliberate text wrapping, limited to text elements. */
 h1,h2,h3,.chapter-info strong,.story-card strong,.work-card strong{ text-wrap:balance; }
 p,.chapter-info small{ text-wrap:pretty; }
+
+
+/* Soft-corner pass: keep the editorial layout, lose the hard box edges. */
+:root{--radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-xl:30px;}
+.hero{border-radius:var(--radius-xl);}
+.portfolio-panel{border-radius:var(--radius-lg);}
+.button{border-radius:999px;padding-inline:21px;}
+.theme-toggle,.menu{border-radius:50%;}
+.work-card img,.story-card img,.archive-item img,.series-card img,.portfolio-large img,.desk-image,.story-cover{border-radius:var(--radius-md);}
+.story-card{border-radius:var(--radius-md);}
+.archive-item{border-radius:var(--radius-lg);}
+.series-card,.portfolio-large article{border-radius:var(--radius-lg);}
+.about-cards article,.chapter-nav-link{border-radius:var(--radius-md);}
+.author-card,.connect{border-radius:var(--radius-lg);}
+.chapter-list{border-radius:var(--radius-lg);overflow:hidden;}
+.chapter-list-heading,.chapter-row{padding-inline:20px;}
+.chapter-nav-link{padding-inline:16px;}
+@media(max-width:620px){.hero{border-radius:var(--radius-lg);}.portfolio-panel,.author-card{border-radius:0;}.story-card,.archive-item{border-radius:var(--radius-md);}.series-card,.portfolio-large article{border-radius:var(--radius-lg);}.chapter-list-heading,.chapter-row{padding-inline:14px;}}
