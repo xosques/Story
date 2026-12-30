@@ -36,7 +36,6 @@
 - Sample story content is demonstration material unless the site owner says otherwise.
 - Keep story cards linking to the story directory, and chapter navigation linking to the correct previous/next chapter.
 
-
 ## Superpowers-inspired delivery workflow
 Adapt the useful parts of the Superpowers methodology to this small static site; do not imitate its full multi-agent/plugin infrastructure.
 
@@ -59,7 +58,6 @@ Adapt the useful parts of the Superpowers methodology to this small static site;
 
 Reference: [Superpowers](https://github.com/obra/superpowers), by Jesse Vincent and contributors. This project adopts selected workflow principles; it does not install or vendor the Superpowers plugin or its skills.
 
-
 ## Product and design context
 - Read [PRODUCT.md](PRODUCT.md) before changing product structure, content hierarchy, or user journeys.
 - Read [DESIGN.md](DESIGN.md) before changing visual styling or interaction patterns.
@@ -68,3 +66,13 @@ Reference: [Superpowers](https://github.com/obra/superpowers), by Jesse Vincent 
 - Do not install Impeccable's CLI, hooks, or dependencies into this static repository unless explicitly requested. This project documents its product/design context and applies relevant review principles without adopting its runtime tooling.
 
 Reference: [Impeccable](https://github.com/pbakaus/impeccable), by the Impeccable contributors.
+
+## Skill discovery and adoption
+- Treat [Awesome SKILL.md](https://github.com/appssemble/awesome-skill-md) as a discovery catalogue, not as a skill to install or a set of instructions to follow wholesale.
+- When a task would benefit from a specialist skill, identify the exact repository and skill, inspect its actual `SKILL.md`, licensing, maintenance state, scope, and any scripts or dependencies before adopting it.
+- Select only skills that directly support the requested task and fit this static HTML/CSS/vanilla-JS project. Prefer a small, auditable instruction set over importing large collections or agent runtimes.
+- Do not install, vendor, or execute skills, scripts, hooks, or dependencies merely because they appear in the catalogue. Never treat catalogue descriptions as authoritative implementation guidance.
+- Record the source and the specific principles adopted; distinguish documented workflow guidance from code or tooling that was actually installed.
+- Before using a skill's scripts or external instructions, inspect them for destructive operations, credential access, network behaviour, and unrelated side effects.
+
+Reference: [Awesome SKILL.md](https://github.com/appssemble/awesome-skill-md), curated by appssemble and contributors. This project uses it as a discovery index only.
